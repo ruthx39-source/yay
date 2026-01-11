@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Zeven Merch</title>
+    <link rel="icon" type="image/png" href="img/zeven-favicon.png">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Back to Home Button */
+        .nav-header {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .back-btn svg {
+            margin-right: 8px;
+        }
+
+        .checkout-container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        h2 { margin-top: 0; font-size: 1.5rem; text-align: center; color: #0f172a; }
+        
+        .form-group { margin-bottom: 20px; }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .payment-section {
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .qr-code {
+            max-width: 180px;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            background: white;
+            border: 2px dashed var(--border-color);
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover { background-color: #1d4ed8; }
+
+        @media (max-width: 480px) {
+            .checkout-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="nav-header">
+    <a href="index.html" class="back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        Back to Home
+    </a>
+</div>
+
+<div class="checkout-container">
+    <h2>Complete Your Order</h2>
+    <form id="checkoutForm">
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Ram Thapa" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Delivery Location</label>
+            <input type="text" id="location" placeholder="Bouddha, Kathmandu" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+977 98XXXXXXXX" required>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1;">
+                <label for="color">Hoodie Color</label>
+                <select id="color" required>
+                    <option value="">Select Color</option>
+                    <option value="white">White</option>
+                    <option value="red">Red</option>
+                    <option value="black">Black</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1;">
+                <label for="size">Size</label>
+                <select id="size" required>
+                    <option value="">Select Size</option>
+                    <option value="l">Large (L)</option>
+                    <option value="xl">Extra Large (XL)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="payment-section">
+            <label>Scan to Pay</label>
+            <img src="img/zeven-white.png" alt="Payment QR Code" class="qr-code" onerror="this.src='https://via.placeholder.com/150?text=QR+Code'">
+            <p style="font-size: 0.75rem; color: #64748b;">Pay total amount via QR to confirm order</p>
+        </div>
+
+        <div class="form-group">
+            <label for="screenshot">Upload Payment Screenshot</label>
+            <div class="file-input-wrapper">
+                <input type="file" id="screenshot" accept="image/*" required>
+            </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Order</button>
+    </form>
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbz047KOvhimS_Ig9_5ZFXS5oEOWahPx6c69ZYi6aQxUOX9RaPSFxLvJnzwIsg9FWvXM/exec";
+
+document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const btn = document.getElementById("submitBtn");
+  const fileInput = document.getElementById("screenshot");
+
+  if (!fileInput.files.length) {
+    alert("Please upload screenshot");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = "Processing...";
+
+  const file = fileInput.files[0];
+  const reader = new FileReader();
+
+  reader.onload = async () => {
+    // REMOVE data:image/... prefix
+    const base64 = reader.result.split(",")[1];
+
+    const payload = {
+      name: document.getElementById("fullName").value,
+      location: document.getElementById("location").value,
+      phone: document.getElementById("phone").value,
+      color: document.getElementById("color").value,
+      size: document.getElementById("size").value,
+      screenshot: base64,
+      fileName: file.name
+    };
+
+    const res = await fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(payload)
+    });
+
+    const result = await res.json();
+
+    if (result.status === "success") {
+      alert("Order placed successfully!");
+      document.getElementById("checkoutForm").reset();
+    } else {
+      alert("Upload failed");
+      console.error(result);
+    }
+
+    btn.disabled = false;
+    btn.innerText = "Submit Order";
+  };
+
+  reader.readAsDataURL(file);
+});
+</script>
+
+
+</body>
+</html>

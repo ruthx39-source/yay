@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Zeven Merch</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="img/zeven-favicon.png">
+</head>
+<body class="cart-page-bg">
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><img src="img/logo.png" height="30"></div>
+            <a href="index.html" class="back-link-btn"><i class="bi bi-arrow-left"></i> BACK TO STORE</a>
+        </div>
+    </nav>
+
+    <div class="checkout-wrapper" id="cartContainer">
+        <div class="checkout-card">
+            <h2 class="checkout-header">ORDER SUMMARY</h2>
+            
+            <div id="itemDetails"></div>
+            
+            <div class="summary-details">
+                <div class="sum-row"><span>Subtotal</span><span>Rs. 2,800</span></div>
+                <div class="sum-row"><span>Shipping</span><span>Rs. 200</span></div>
+                <hr class="divider">
+                <div class="sum-row grand-total"><span>GRAND TOTAL</span><span>Rs. 3,000</span></div>
+            </div>
+
+           <a href="checkout.html" style="text-decoration: none;">
+    <button class="checkout-btn">PROCEED TO CHECKOUT</button>
+</a>
+            <button class="remove-btn-minimal" onclick="clearCart()">REMOVE PRODUCT</button>
+        </div>
+    </div>
+
+    <div id="emptyState" class="empty-msg" style="display:none;">
+        <i class="bi bi-cart-x"></i>
+        <h3>Your bag is empty</h3>
+        <a href="index.html" class="add-btn-empty">SHOP THE DROP</a>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            const data = JSON.parse(localStorage.getItem('zeven_cart_data'));
+            const count = localStorage.getItem('zeven_cart_count');
+
+            if(data && count > 0) {
+                document.getElementById('itemDetails').innerHTML = `
+                    <div class="cart-item-info">
+                        <img src="${data.img}" class="cart-img">
+                        <div class="cart-txt">
+                            <h4>${data.name}</h4>
+                            <p>Variant: ${data.color}</p>
+                            <p class="price-tag">Rs. 2,800</p>
+                        </div>
+                    </div>`;
+            } else {
+                document.getElementById('cartContainer').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'flex';
+            }
+        };
+
+        function clearCart() {
+            localStorage.clear();
+            location.reload();
+        }
+    </script>
+</body>
+</html>
